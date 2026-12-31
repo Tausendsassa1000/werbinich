@@ -16,10 +16,14 @@
   #gameRoot *, #gameRoot *::before, #gameRoot *::after { box-sizing: border-box; }
   #gameRoot.fullscreen-play {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    max-width: none; min-height: 100dvh; margin: 0; border-radius: 0;
-    z-index: 2147483647; overscroll-behavior: none; touch-action: manipulation;
+    max-width: none; height: 100dvh; min-height: 100dvh; margin: 0; border-radius: 0;
+    z-index: 2147483647; overscroll-behavior: contain; touch-action: pan-y;
     display: flex; flex-direction: column; justify-content: flex-start;
     padding: 14px 18px; overflow: hidden;
+  }
+  #gameRoot.fullscreen-play #gameView.act, #gameRoot.fullscreen-play #winView.act {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 
   .ka2-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px;
@@ -650,6 +654,7 @@
     const bio = st.current.bio;
     resBio.innerText = bio || (st.current.name + " (" + st.current.occ + ", " + st.current.country + ")");
     resBox.style.display = "block";
+    resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   document.getElementById("wbi-next").addEventListener("click", function() {
